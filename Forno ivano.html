@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dolce Forno - Pâtisserie & Pizzeria Italiana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e variabili */
+        :root {
+            --rosso-italia: #E63946;
+            --verde-italia: #2A9D8F;
+            --bianco: #F1FAEE;
+            --beige: #FDF0D5;
+            --nero: #333333;
+            --ombra: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transizione: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bianco);
+            color: var(--nero);
+            line-height: 1.6;
+        }
+        
+        /* Header e navigazione */
+        header {
+            background: linear-gradient(to right, var(--rosso-italia), #D90429);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--ombra);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 100px;
+            transition: transform 0.5s ease;
+        }
+        
+        .logo img:hover {
+            transform: rotate(10deg);
+        }
+        
+        .logo h1 {
+            color: var(--bianco);
+            margin-left: 15px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--bianco);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transizione);
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+        
+        /* Hero Slider */
+        .hero-slider {
+            height: 80vh;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 40px;
+        }
+        
+        .slides {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            animation: slide 20s infinite;
+        }
+        
+        .slide {
+            width: 25%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        
+        .slide-content {
+            z-index: 1;
+            text-align: center;
+            color: var(--bianco);
+            padding: 20px;
+            max-width: 800px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .slide-content h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .slide-content p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--rosso-italia);
+            color: var(--bianco);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transizione);
+            box-shadow: var(--ombra);
+        }
+        
+        .btn:hover {
+            background-color: var(--verde-italia);
+            transform: translateY(-5px);
+        }
+        
+        /* Sezioni */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--rosso-italia);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--verde-italia);
+            border-radius: 2px;
+        }
+        
+        /* Chi Siamo */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--ombra);
+            transition: var(--transizione);
+        }
+        
+        .about-image:hover {
+            transform: scale(1.03);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image img:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Specialità */
+        .specialita-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .specialita-card {
+            background: var(--bianco);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--ombra);
+            transition: var(--transizione);
+        }
+        
+        .specialita-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .specialita-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .specialita-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .specialita-card:hover .specialita-img img {
+            transform: scale(1.1);
+        }
+        
+        .specialita-content {
+            padding: 20px;
+        }
+        
+        .specialita-content h3 {
+            color: var(--rosso-italia);
+            margin-bottom: 10px;
+        }
+        
+        /* Menu */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: var(--bianco);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0 10px;
+            border-radius: 30px;
+            transition: var(--transizione);
+            box-shadow: var(--ombra);
+        }
+        
+        .tab-btn.active {
+            background: var(--rosso-italia);
+            color: var(--bianco);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+        
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .menu-item-info h3 {
+            color: var(--rosso-italia);
+            margin-bottom: 5px;
+        }
+        
+        .menu-item-price {
+            color: var(--verde-italia);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        /* Galleria */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: var(--ombra);
+            cursor: pointer;
+            transition: var(--transizione);
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Contatti */
+        .contact-content {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .contact-info, .contact-form {
+            flex: 1;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .info-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--rosso-italia);
+            color: var(--bianco);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(to right, var(--rosso-italia), #D90429);
+            color: var(--bianco);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: var(--bianco);
+            font-size: 1.5rem;
+            transition: var(--transizione);
+        }
+        
+        .social-icons a:hover {
+            color: var(--beige);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Animazioni */
+        @keyframes slide {
+            0% { margin-left: 0; }
+            20% { margin-left: 0; }
+            25% { margin-left: -100%; }
+            45% { margin-left: -100%; }
+            50% { margin-left: -200%; }
+            70% { margin-left: -200%; }
+            75% { margin-left: -300%; }
+            95% { margin-left: -300%; }
+            100% { margin-left: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .slide-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .slide-content p {
+                font-size: 1.2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo.png" alt="Dolce Forno Logo">
+                   
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Chi Siamo</a></li>
+                        <li><a href="#specialita">Specialità</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#contatti">Contatti</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Slider -->
+    <section class="hero-slider" id="home">
+        <div class="slides">
+            <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');">
+                <div class="slide-content">
+                    <h2>Autentica Pizza Italiana</h2>
+                    <p>Scopri il vero sapore dell'Italia con le nostre pizze cotte nel forno a legna</p>
+                    <a href="#menu" class="btn">Scopri il Menu</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://tse1.explicit.bing.net/th/id/OIP.lPBg1sSzx-vRdICMX0KWDwHaEO?r=0&rs=1&pid=ImgDetMain&o=7&rm=3');">
+                <div class="slide-content">
+                    <h2>Pasticceria Artigianale</h2>
+                    <p>Dolci e pasticcini preparati ogni giorno con ingredienti selezionati</p>
+                    <a href="#specialita" class="btn">Le Nostre Specialità</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://www.malafronte.org/wp-content/uploads/2015/06/pane-con-semi-di-chia.png');">
+                <div class="slide-content">
+                    <h2>Atmosfera Italiana</h2>
+                    <p>Vivi un'esperienza unica in un ambiente caldo e accogliente</p>
+                    <a href="#about" class="btn">Chi Siamo</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: url('https://tse1.explicit.bing.net/th/id/OIP.axHcVGf_n9F_1hU51NhOUgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3');">
+                <div class="slide-content">
+                    <h2>Eventi e Celebrazioni</h2>
+                    <p>Organizza i tuoi eventi speciali con noi</p>
+                    <a href="#contatti" class="btn">Prenota Ora</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chi Siamo -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Chi Siamo</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Benvenuti da <strong> Forno ivano</strong>, Forno Ivano di Jesi – Tradizione artigianale dal 1956. </p>
+                    <p>Dal 1956, il Forno Ivano di Jesi è sinonimo di prodotti artigianali, realizzati con la cura e la semplicità del fatto in casa.</p>
+                    <p>Nato nel cuore del quartiere Prato per iniziativa di Ivano Taccaliti, si distingue sin da subito per la genuinità delle sue preparazioni,</p>
+                    <p>realizzate con pochi ingredienti semplici, naturali e di qualità.</p>
+                    <p>Ivano e la sua famiglia portano avanti con passione l’attività fino al 2001.</p>
+                    <p>Nel 2002, il testimone passa a Paola Maiolatesi.</p>
+             
+                </div>
+                <div class="about-image">
+                    <img src="logo.png" alt="Interno del ristorante">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specialità -->
+    <section id="specialita" style="background-color: var(--beige);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Le Nostre Specialità</h2>
+            </div>
+            <div class="specialita-grid">
+                <div class="specialita-card">
+                    <div class="specialita-img">
+                        <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" alt="Pizza Margherita">
+                    </div>
+                    <div class="specialita-content">
+                        <h3>Pizza Margherita</h3>
+                        <p>La classica pizza napoletana con pomodoro San Marzano, mozzarella di bufala, basilico fresco e olio extravergine d'oliva.</p>
+                    </div>
+                </div>
+                <div class="specialita-card">
+                    <div class="specialita-img">
+                        <img src="https://tse1.mm.bing.net/th/id/OIP.sgY7paEcUQkTotYmTzPiBgHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tiramisù">
+                    </div>
+                    <div class="specialita-content">
+                        <h3>Tiramisù della Casa</h3>
+                        <p>Il dessert italiano per eccellenza, preparato con savoiardi, caffè espresso, mascarpone e cacao amaro.</p>
+                    </div>
+                </div>
+                <div class="specialita-card">
+                    <div class="specialita-img">
+                        <img src="https://tse1.explicit.bing.net/th/id/OIP._7ChcvIbqKxk5HcJJ8UN2AHaFg?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Pasta Fresca">
+                    </div>
+                    <div class="specialita-content">
+                        <h3>Pane artigianale di qualità in vendita</h3>
+                        <p>Ogni giorno sforniamo pane fresco, preparato con ingredienti semplici e naturali, secondo la tradizione artigianale. Gusto autentico, profumo di casa.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Il Nostro Menu</h2>
+            </div>
+            <div class="menu-tabs">
+                <button class="tab-btn active" data-target="pizze">Pizze</button>
+                <button class="tab-btn" data-target="dolci">Dolci</button>
+                <button class="tab-btn" data-target="bevande">Bevande</button>
+            </div>
+            <div class="tab-content active" id="pizze">
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Margherita</h3>
+                        <p>Pomodoro San Marzano, mozzarella di bufala, basilico fresco</p>
+                    </div>
+                    <div class="menu-item-price">€10</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Quattro Stagioni</h3>
+                        <p>Pomodoro, mozzarella, funghi, prosciutto cotto, carciofi, olive</p>
+                    </div>
+                    <div class="menu-item-price">€13</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Diavola</h3>
+                        <p>Pomodoro, mozzarella, salame piccante, olive nere</p>
+                    </div>
+                    <div class="menu-item-price">€12</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Quattro Formaggi</h3>
+                        <p>Mozzarella, gorgonzola, fontina, parmigiano reggiano</p>
+                    </div>
+                    <div class="menu-item-price">€14</div>
+                </div>
+            </div>
+            <div class="tab-content" id="dolci">
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Tiramisù</h3>
+                        <p>Il classico dessert italiano al caffè</p>
+                    </div>
+                    <div class="menu-item-price">€6</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Cannolo Siciliano</h3>
+                        <p>Crosta croccante ripiena di ricotta dolce e scorzette d'arancia</p>
+                    </div>
+                    <div class="menu-item-price">€5</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Panna Cotta ai Frutti di Bosco</h3>
+                        <p>Panna cotta con salsa di frutti di bosco freschi</p>
+                    </div>
+                    <div class="menu-item-price">€6</div>
+                </div>
+            </div>
+            <div class="tab-content" id="bevande">
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Vino della Casa (Rosso/Bianco)</h3>
+                        <p>Bicchiere 0.2L</p>
+                    </div>
+                    <div class="menu-item-price">€4</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Birra Italiana</h3>
+                        <p>Selection of Italian beers (33cl)</p>
+                    </div>
+                    <div class="menu-item-price">€5</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-info">
+                        <h3>Espresso</h3>
+                        <p>Caffè espresso italiano</p>
+                    </div>
+                    <div class="menu-item-price">€2</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galleria -->
+    <section id="gallery" style="background-color: var(--beige);">
+        <div class="container">
+            <div class="section-title">
+                <h2>La Nostra Galleria</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizza preparata">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://thumbs.dreamstime.com/b/loaf-bread-38426476.jpg" alt="Dolci assortiti">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pizza dal forno">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i0.wp.com/ciaoitalianista.com/wp-content/uploads/2020/08/shutterstock_1251812989.jpg?resize=1024%2C683&ssl=1" alt="Interno del ristorante">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contatti -->
+    <section id="contatti">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contatti</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Indirizzo</h3>
+                            <p>Via Marconi 3 60035 JESI (AN)</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Telefono</h3>
+                            <p>+39 3703398206</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@dolceforno.it</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Orari di Apertura</h3>
+                            <p>Lunedì - Sabato: : 07:00 - 20:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="prenotazione-form">
+                        <div class="form-group">
+                            <input type="text" placeholder="Nome e Cognome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Messaggio" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Contattaci</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <img src="logo.png" alt="Dolce Forno Logo">
+                    </div>
+                    <p>La migliore pizzeria-pasticceria italiana dal 2005. Tradizione, qualità e passione in ogni piatto.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Link Utili</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Chi Siamo</a></li>
+                        <li><a href="#specialita">Specialità</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#contatti">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-newsletter">
+                    <h3>Newsletter</h3>
+                    <p>Iscriviti per ricevere promozioni e novità</p>
+                    <form>
+                        <input type="email" placeholder="La tua email" required>
+                        <button type="submit" class="btn">Iscriviti</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Dolce Forno - Pizzeria Pasticceria Italiana. Tutti i diritti riservati.
+                    P.IVA: 00655820421
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tabs del menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-target');
+                    
+                    // Rimuove la classe active da tutti i bottoni e contenuti
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Aggiunge la classe active al bottone cliccato e al contenuto target
+                    btn.classList.add('active');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+            
+            // Animazione di apparizione degli elementi durante lo scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 1s ease forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Osserva tutti gli elementi con la classe da animare
+            document.querySelectorAll('.specialita-card, .menu-item, .gallery-item, .info-item').forEach(item => {
+                item.style.opacity = '0';
+                observer.observe(item);
+            });
+            
+            // Gestione del form di prenotazione
+            const prenotazioneForm = document.getElementById('prenotazione-form');
+            if (prenotazioneForm) {
+                prenotazioneForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Grazie per la tua prenotazione! Ti contatteremo al più presto per confermare.');
+                    prenotazioneForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>
